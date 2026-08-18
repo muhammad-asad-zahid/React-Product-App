@@ -10,11 +10,11 @@ import { usePorduct } from '../ContextApi/productApi/ProductProvider';
 
 
 export const ProductListPage = ({ 
- 
-  onEdit
+  searchTerm , onSearchChange
+
    
 }) => {
-      const { products , isLoading, onViewDetails , onDelete} = usePorduct()
+      const { products ,filterProducts, isLoading, onViewDetails , onDelete , onEdit, filteredArr} = usePorduct()
       
   return ( 
     <>
@@ -24,11 +24,10 @@ export const ProductListPage = ({
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       
       {/* 1. Dynamic Search Bar Component */}
-      {/* <SearchBar 
-        searchTerm={searchTerm} 
-        onSearchChange={onSearchChange} 
-        resultCount={products.length} 
-      /> */}
+        <SearchBar 
+        
+         
+      /> 
 
       {/* 2. Loading State Handling */}
       {isLoading ? (
@@ -48,7 +47,8 @@ export const ProductListPage = ({
 
         /* 3. Responsive Grid Component rendering individual Cards */
         <ProductGrid>
-          {products.map((product) => (
+          {
+          filteredArr.map((product) => (
             <ProductCard
               key={product.id}
               product={product}

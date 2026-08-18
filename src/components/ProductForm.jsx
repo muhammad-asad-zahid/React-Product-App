@@ -1,6 +1,9 @@
 import React from 'react';
+import { usePorduct } from '../ContextApi/productApi/ProductProvider';
 
-export const ProductForm = ({ isEditMode = false, initialData = {}, onSubmit, onCancel }) => {
+
+export const ProductForm = () => {
+  const {onCancel , isEditMode , initialData , onSubmit} = usePorduct()
   return (
     <div className="max-w-2xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
       <div className="mb-6">
@@ -12,7 +15,7 @@ export const ProductForm = ({ isEditMode = false, initialData = {}, onSubmit, on
         </p>
       </div>
 
-      <form onSubmit={(e) => { e.preventDefault(); onSubmit(); }} className="space-y-5">
+      <form onSubmit={(e) => { e.preventDefault(); onSubmit(e); }} className="space-y-5">
         
         {/* Title Input */}
         <div>
@@ -21,6 +24,7 @@ export const ProductForm = ({ isEditMode = false, initialData = {}, onSubmit, on
           </label>
           <input
             type="text"
+            name='title'
             defaultValue={initialData.title || ''}
             required
             placeholder="e.g. Wireless Noise-Canceling Headphones"
@@ -35,6 +39,7 @@ export const ProductForm = ({ isEditMode = false, initialData = {}, onSubmit, on
               Price ($) *
             </label>
             <input
+              name='price'
               type="number"
               step="0.01"
               defaultValue={initialData.price || ''}
@@ -50,6 +55,7 @@ export const ProductForm = ({ isEditMode = false, initialData = {}, onSubmit, on
             </label>
             <input
               type="text"
+              name='category'
               defaultValue={initialData.category || ''}
               placeholder="e.g. Electronics"
               className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -63,6 +69,7 @@ export const ProductForm = ({ isEditMode = false, initialData = {}, onSubmit, on
             Image URL
           </label>
           <input
+          name='thumbnail'
             type="url"
             defaultValue={initialData.thumbnail || ''}
             placeholder="https://images.unsplash.com/photo-..."
@@ -76,6 +83,7 @@ export const ProductForm = ({ isEditMode = false, initialData = {}, onSubmit, on
             Description
           </label>
           <textarea
+          name='description'
             rows="4"
             defaultValue={initialData.description || ''}
             placeholder="Provide a detailed product summary..."

@@ -1,6 +1,8 @@
 import React from 'react';
+import { usePorduct } from '../ContextApi/productApi/ProductProvider';
 
-export const SearchBar = ({ searchTerm = '', onSearchChange, resultCount = 0 }) => {
+export const SearchBar = () => {
+    const {products , searchTerm , onSearchChange, setSearchTerm} = usePorduct()
   return (
     <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
       
@@ -15,7 +17,7 @@ export const SearchBar = ({ searchTerm = '', onSearchChange, resultCount = 0 }) 
         <input
           type="text"
           value={searchTerm}
-          onChange={(e) => onSearchChange(e.target.value)}
+          onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Search products by title..."
           className="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
         />
@@ -34,7 +36,7 @@ export const SearchBar = ({ searchTerm = '', onSearchChange, resultCount = 0 }) 
 
       {/* Result Status Counter */}
       <div className="text-xs sm:text-sm text-slate-500 font-medium">
-        Showing <span className="text-slate-900 font-bold">{resultCount}</span> matching items
+        Showing <span className="text-slate-900 font-bold">{products.length}</span> matching items
       </div>
 
     </div>

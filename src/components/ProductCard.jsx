@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const ProductCard = ({ product, onViewDetails, onEdit, onDelete }) => {
+export const ProductCard = ({ product, onViewDetails, onDelete , onEdit }) => {
   return (
     <div className="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col h-full">
       
